@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>AllegoryCraft Docs — Меню</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050b1a;
+        --bg-alt: #0f172a;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #22d3ee;
+        --card: rgba(15, 23, 42, 0.72);
+        --card-border: rgba(148, 163, 184, 0.25);
+        --card-hover: rgba(56, 189, 248, 0.12);
+        --pill: rgba(168, 85, 247, 0.18);
+        font-family: "Inter", "Manrope", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+          radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.15), transparent 60%), var(--bg);
+        color: var(--fg);
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0 auto;
+        font-size: clamp(2.4rem, 6vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-shadow: 0 18px 40px rgba(8, 47, 73, 0.9);
+      }
+
+      header p {
+        margin: 1rem auto 0;
+        max-width: 46rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: var(--pill);
+        color: var(--accent);
+      }
+
+      main {
+        width: min(1100px, 100%);
+        margin: 0 auto;
+        padding: 0 clamp(1.5rem, 5vw, 4rem) 4rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2.8rem;
+      }
+
+      .category {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .category-header h2 {
+        margin: 0;
+        font-size: 1.75rem;
+        letter-spacing: 0.01em;
+      }
+
+      .category-header p {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+        max-width: 48rem;
+      }
+
+      .category-grid {
+        display: grid;
+        gap: 1.6rem;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .category-empty {
+        margin: 0;
+        padding: 1.2rem 1.4rem;
+        border-radius: 16px;
+        border: 1px dashed rgba(148, 163, 184, 0.35);
+        background: rgba(15, 23, 42, 0.45);
+        color: var(--muted);
+      }
+
+      .card {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 2rem 1.75rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        overflow: hidden;
+        box-shadow: 0 22px 45px rgba(2, 6, 23, 0.65);
+      }
+
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(59, 130, 246, 0.05));
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 32px 50px rgba(15, 118, 110, 0.35);
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(8, 47, 73, 0.85));
+      }
+
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      .card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 16px;
+        background: rgba(56, 189, 248, 0.18);
+        display: grid;
+        place-items: center;
+        font-size: 1.4rem;
+        color: var(--accent-strong);
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 0.98rem;
+      }
+
+      .card span {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--accent);
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .card span::after {
+        content: "→";
+        transition: transform 0.2s ease;
+      }
+
+      .card:hover span::after {
+        transform: translateX(4px);
+      }
+
+      footer {
+        padding: 2rem 1.5rem 3rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .card {
+          padding: 1.8rem 1.5rem 1.6rem;
+        }
+
+        .category-header h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="pill">AllegoryCraft Docs Hub</div>
+      <h1>Выбирайте нужный документ и покоряйте DevMode</h1>
+      <p>
+        Мы собрали лучшие внутренние руководства Allegory Team в одном месте. Открывайте любую карточку, чтобы получить доступ к
+        настройкам лаунчера, гайдам по manifest, пиратскому профилю и другим драгоценностям.
+      </p>
+    </header>
+    <main>
+      <section class="category">
+        <div class="category-header">
+          <h2>Allegory Team</h2>
+          <p>Материалы о команде, процессах и общем видении Allegory Team.</p>
+        </div>
+        <div class="category-grid">
+          <p class="category-empty">Документы пока не добавлены.</p>
+        </div>
+      </section>
+      <section class="category">
+        <div class="category-header">
+          <h2>Allegory Craft Launcher</h2>
+          <p>Руководства по лаунчеру и инфраструктуре запуска.</p>
+        </div>
+        <div class="category-grid">
+          <a class="card" href="web-docs/README.html">
+            <div class="card-icon">📘</div>
+            <h3>Главное руководство AllegoryCraft</h3>
+            <p>
+              Полный обзор лаунчера: возможности, DevMode, тестирование и советы команды. Идеально, чтобы начать или вспомнить
+              основы.
+            </p>
+            <span>Читать</span>
+          </a>
+          <a class="card" href="web-docs/PROJECT_RUN_GUIDE.html">
+            <div class="card-icon">🚀</div>
+            <h3>Project Run Guide</h3>
+            <p>
+              Инструкции по запуску и поддержке проекта, чтобы ничего не взорвалось во время релиза или демо для инвесторов.
+            </p>
+            <span>Открыть</span>
+          </a>
+          <a class="card" href="web-docs/PIRATE_CLIENT_SETUP_GUIDE.html">
+            <div class="card-icon">🏴‍☠️</div>
+            <h3>Pirate Client Setup</h3>
+            <p>
+              Настройка офлайн-профиля и аргументов запуска. Всё, что нужно для пиратского режима без головной боли.
+            </p>
+            <span>Изучить</span>
+          </a>
+          <a class="card" href="web-docs/MANIFEST_AUTHORING_GUIDE.html">
+            <div class="card-icon">🧭</div>
+            <h3>Manifest Authoring Guide</h3>
+            <p>
+              Подробности о создании manifest: хеши, исключения, автоматизация. Минимум боли при выпуске обновлений.
+            </p>
+            <span>Перейти</span>
+          </a>
+          <a class="card" href="web-docs/IMPLEMENTED_FEATURES_ROADMAP.html">
+            <div class="card-icon">🗺️</div>
+            <h3>Implemented Features Roadmap</h3>
+            <p>
+              История реализованных фич AllegoryCraft: что уже работает, на что опираться и чем гордиться.
+            </p>
+            <span>Смотреть</span>
+          </a>
+        </div>
+      </section>
+      <section class="category">
+        <div class="category-header">
+          <h2>Allegory Craft Mod and Plugin</h2>
+          <p>Всё, что относится к плагинам, модам и документации AllegoryCraft.</p>
+        </div>
+        <div class="category-grid">
+          <p class="category-empty">Документы пока не добавлены.</p>
+        </div>
+      </section>
+      <section class="category">
+        <div class="category-header">
+          <h2>Allegory Team Dev Unity</h2>
+          <p>Материалы по разработке на Unity и внутренним тулзам команды.</p>
+        </div>
+        <div class="category-grid">
+          <p class="category-empty">Документы пока не добавлены.</p>
+        </div>
+      </section>
+      <section class="category">
+        <div class="category-header">
+          <h2>Allegory Team freelance</h2>
+          <p>Информация для фрилансеров и внешних подрядчиков Allegory Team.</p>
+        </div>
+        <div class="category-grid">
+          <p class="category-empty">Документы пока не добавлены.</p>
+        </div>
+      </section>
+    </main>
+    <footer>Allegory Team · Внутренний портал документов AllegoryCraft</footer>
+  </body>
+</html>

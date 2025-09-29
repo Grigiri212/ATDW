@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пиратский клиент Minecraft 1.12.2 — пошаговая инструкция</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050b1a;
+        --bg-alt: #0f172a;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #22d3ee;
+        --card: rgba(15, 23, 42, 0.78);
+        --card-border: rgba(148, 163, 184, 0.22);
+        --pill: rgba(56, 189, 248, 0.16);
+        --code-bg: rgba(15, 23, 42, 0.9);
+        font-family: "Inter", "Manrope", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+          radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.15), transparent 60%), var(--bg);
+        color: var(--fg);
+        line-height: 1.75;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+      }
+
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(15, 23, 42, 0.55);
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .home-button::before {
+        content: "←";
+        font-size: 1rem;
+      }
+
+      .home-button:hover {
+        transform: translateX(-2px);
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(56, 189, 248, 0.16);
+      }
+
+      .doc-label {
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 auto 1.5rem;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--pill);
+        color: var(--accent);
+      }
+
+      header h1 {
+        margin: 0 auto;
+        max-width: 50rem;
+        font-size: clamp(2.3rem, 6vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        text-shadow: 0 18px 40px rgba(8, 47, 73, 0.7);
+      }
+
+      header p {
+        margin: 1.2rem auto 0;
+        max-width: 52rem;
+        color: var(--muted);
+        font-size: 1.07rem;
+      }
+
+      .meta-grid {
+        margin: clamp(2rem, 5vw, 3.2rem) auto 0;
+        max-width: 60rem;
+        display: grid;
+        gap: 1.4rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        text-align: left;
+      }
+
+      .meta-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 1.4rem 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: 0 28px 50px rgba(2, 6, 23, 0.6);
+      }
+
+      .meta-card span {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .meta-card strong {
+        font-size: 1.1rem;
+        color: var(--fg);
+      }
+
+      .meta-card p,
+      .meta-card ul {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .meta-card ul {
+        padding-left: 1rem;
+      }
+
+      main {
+        width: min(980px, 100%);
+        margin: 0 auto;
+        padding: 0 clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.8rem, 4vw, 2.6rem);
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: clamp(1.8rem, 5vw, 2.75rem);
+        box-shadow: 0 28px 55px rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(18px);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: clamp(1.7rem, 3vw, 1.95rem);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.4rem;
+        padding: 0.4rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.18);
+        color: var(--accent-strong);
+        font-size: 0.9rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h3 {
+        margin-top: 2rem;
+        font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+        color: var(--accent);
+      }
+
+      ul,
+      ol {
+        margin: 1rem 0 1rem 1.5rem;
+        padding: 0;
+      }
+
+      li + li {
+        margin-top: 0.35rem;
+      }
+
+      code,
+      pre {
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      code {
+        background: rgba(56, 189, 248, 0.12);
+        padding: 0.15rem 0.4rem;
+        border-radius: 6px;
+        color: #bae6fd;
+      }
+
+      .path {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.14);
+        border-radius: 8px;
+        padding: 0.1rem 0.45rem;
+        color: var(--fg);
+      }
+
+      pre {
+        background: var(--code-bg);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 18px;
+        padding: 1.1rem 1.3rem;
+        overflow-x: auto;
+      }
+
+      .callout,
+      .highlight {
+        margin: 1.5rem 0 0;
+        padding: 1.2rem 1.4rem;
+        background: rgba(34, 211, 238, 0.12);
+        border-radius: 18px;
+        border: 1px solid rgba(45, 212, 191, 0.3);
+        color: var(--fg);
+      }
+
+      .highlight {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.32);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .card {
+        background: rgba(8, 12, 28, 0.6);
+        border-radius: 20px;
+        border: 1px solid var(--card-border);
+        padding: 1.3rem 1.4rem;
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.5);
+      }
+
+      .card h4 {
+        margin: 0 0 0.75rem;
+        font-size: 1.05rem;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .timeline {
+        position: relative;
+        margin-top: 1.6rem;
+        padding-left: 2.2rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0.6rem;
+        width: 4px;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(56, 189, 248, 0.85), rgba(14, 165, 233, 0.4));
+      }
+
+      .timeline-step {
+        position: relative;
+        padding: 1.1rem 1.2rem 1.1rem 1.5rem;
+        margin-bottom: 1.1rem;
+        background: rgba(15, 23, 42, 0.82);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        box-shadow: 0 20px 38px rgba(2, 6, 23, 0.45);
+      }
+
+      .timeline-step::before {
+        content: attr(data-step);
+        position: absolute;
+        left: -1.9rem;
+        top: 1rem;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #0f172a;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 24px rgba(2, 6, 23, 0.45);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2.5rem 1.5rem 2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          text-align: left;
+        }
+
+        header p {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="top-bar">
+        <a class="home-button" href="../index.html">На главную</a>
+        <span class="doc-label">Документация AllegoryCraft</span>
+      </nav>
+      <div class="pill">Pirate Client Setup</div>
+      <h1>Пиратский Minecraft 1.12.2 без паники и с контролем целостности</h1>
+      <p>
+        Руководство объясняет, где искать рабочую сборку, как подключить её к AllegoryCraft Launcher и настроить DevMode, чтобы
+        тестировать офлайн без сюрпризов. Используйте чек-листы, чтобы не пропустить безопасность и актуальность контента.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span>Цель документа</span>
+          <strong>Оформить пиратский клиент как управляемый билд</strong>
+          <p>Пошаговый план помогает QA и разработчикам разложить файлы, прописать manifest и подготовить DevMode-настройки.</p>
+        </div>
+        <div class="meta-card">
+          <span>Что подготовить</span>
+          <ul>
+            <li>Архив клиента Minecraft 1.12.2 с директориями <span class="path">versions</span>, <span class="path">libraries</span>, <span class="path">assets</span></li>
+            <li>Свежие моды, конфиги и новости для локального теста</li>
+            <li>Доступ к <code>launcher_config.json</code> и инструменту генерации manifest</li>
+          </ul>
+        </div>
+        <div class="meta-card">
+          <span>Контроль безопасности</span>
+          <p>
+            Проверяйте SHA1 архива, запускайте антивирус, держите сборку в отдельном пользователе ОС и ведите журнал изменений в
+            BUG_TRACKING_LOG.
+          </p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="quick-start">
+        <h2><span class="badge">TL;DR</span> Быстрая дорожная карта</h2>
+        <ol>
+          <li><strong>Проверьте источник.</strong> Скачайте архив у проверенного комьюнити и зафиксируйте контрольные суммы.</li>
+          <li><strong>Разложите структуру.</strong> Подготовьте папки клиента, manifest и новости так, как их ожидает лаунчер.</li>
+          <li><strong>Настройте DevMode.</strong> Пропишите локальные пути, прогоните «Скачать» и «Проверить целостность».</li>
+          <li><strong>Пройдитесь по чек-листам.</strong> Убедитесь, что ZIP и manifest синхронизированы, а моды стартуют без ошибок.</li>
+        </ol>
+        <div class="callout">
+          Совместите этот гайд с <a href="PROJECT_RUN_GUIDE.html">Project Run Guide</a>, чтобы покрыть инфраструктуру, и с
+          <a href="MANIFEST_AUTHORING_GUIDE.html">Manifest Authoring Guide</a> для автоматизации генерации хешей.
+        </div>
+      </section>
+
+      <section id="safety">
+        <h2><span class="badge">0</span> Минимальная безопасность</h2>
+        <p>
+          Распространение пиратских сборок несёт юридические риски. Действуйте в рамках локального законодательства и
+          корпоративной политики. Всегда проверяйте скачанные файлы антивирусом и разворачивайте их в изолированном каталоге.
+        </p>
+        <div class="highlight">
+          <strong>Совет:</strong> для тестов используйте отдельный аккаунт Windows/macOS или sandbox, чтобы избежать конфликтов с
+          лицензионной версией Minecraft.
+        </div>
+      </section>
+
+      <section id="search">
+        <h2><span class="badge">1</span> Где взять клиент 1.12.2</h2>
+        <div class="timeline">
+          <div class="timeline-step" data-step="1">
+            <strong>Выберите проверенный источник.</strong>
+            Ищите репаки от крупных сообществ (TLauncher, HMCL, Launchee) либо торрент-раздачи с большим числом сидов и отзывами.
+            Избегайте сайтов с агрессивной рекламой и EXE-установщиками без цифровой подписи.
+          </div>
+          <div class="timeline-step" data-step="2">
+            <strong>Проверяйте состав архива.</strong>
+            Минимальный набор: <span class="path">versions/1.12.2</span>, <span class="path">libraries</span>, <span class="path">assets</span> и
+            <span class="path">launcher_profiles.json</span>. Если в архиве только JAR — это усечённый клиент, его нужно дополнять.
+          </div>
+          <div class="timeline-step" data-step="3">
+            <strong>Сверьте контрольные суммы.</strong>
+            Для файла <code>1.12.2.jar</code> ожидаемый SHA1: <code>bf1eaac8c4a9f0ed58a5b36b1a5b029cced8f1e7</code>. Если хеш отличается — клиент
+            модифицирован, используйте его только в тестовых целях.
+          </div>
+        </div>
+      </section>
+
+      <section id="structure">
+        <h2><span class="badge">2</span> Общая структура проекта</h2>
+        <p>
+          Прежде чем подключать клиент к лаунчеру, разложите файлы по единому дереву. Это избавит от хаоса и поможет DevMode
+          AllegoryCraft корректно ссылаться на ресурсы.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h4>Структура локального ПК</h4>
+            <ul>
+              <li><span class="path">~/Games/AllegoryCraft/</span> — рабочая директория лаунчера.</li>
+              <li><span class="path">clients/1.12.2-pirate/</span> — полный клиент Minecraft.</li>
+              <li><span class="path">modpacks/skyfactory/</span> — модпаки и конфиги.</li>
+              <li><span class="path">overrides/resourcepacks/</span> — пользовательские ресурсы.</li>
+              <li><span class="path">manifest/manifest.json</span> — контрольный список файлов для целостности.</li>
+              <li><span class="path">news/local_news.json</span> — локальная лента для DevMode.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Структура сервера</h4>
+            <ul>
+              <li><span class="path">/opt/ac-launcher/builds/</span> — артефакты CI.</li>
+              <li><span class="path">builds/1.12.2-client.zip</span> — архив клиента, который скачивает лаунчер.</li>
+              <li><span class="path">builds/manifest.json</span> — эталонная целостность.</li>
+              <li><span class="path">modpacks/current/</span> — моды и конфиги для синхронизации.</li>
+              <li><span class="path">static/news.json</span> — новости для прод-режима.</li>
+              <li><span class="path">backups/YYYY-MM-DD/</span> — ежедневные архивы.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="local-setup">
+        <h2><span class="badge">3</span> Настройка клиента на локальной машине</h2>
+        <ol>
+          <li>
+            Распакуйте архив с клиентом в <span class="path">~/Games/AllegoryCraft/clients/1.12.2-pirate</span>. Убедитесь, что внутри есть подпапки
+            <span class="path">versions</span>, <span class="path">libraries</span>, <span class="path">assets</span>.
+          </li>
+          <li>
+            Скопируйте моды версии 1.12.2 в <span class="path">mods/</span>. Для крупных сборок создавайте подпапки <span class="path">mods/core</span>,
+            <span class="path">mods/optional</span> и прописывайте их в manifest отдельными блоками.
+          </li>
+          <li>
+            Настройте конфигурации: перенесите файлы из <span class="path">config/</span>, <span class="path">scripts/</span> (CraftTweaker) и
+            <span class="path">configserver/</span>. Все они должны попасть в manifest.
+          </li>
+          <li>
+            Создайте файл <span class="path">manifest/manifest.json</span> и пропишите хеши всех файлов. Для генерации можно использовать
+            <code>python -m launcher.tools.make_manifest --source clients/1.12.2-pirate --output manifest/manifest.json</code> (скрипт легко добавить в проект).
+          </li>
+          <li>
+            Подготовьте локальные новости и changelog: <code>news/local_news.json</code> и <code>news/changelog.md</code>. Первый файл читает DevMode, второй можно
+            подгружать в UI через вкладку «Новости».
+          </li>
+        </ol>
+      </section>
+
+      <section id="launcher-integration">
+        <h2><span class="badge">4</span> Интеграция с AllegoryCraft Launcher</h2>
+        <h3>Обновите конфигурацию</h3>
+        <ol>
+          <li>Откройте <code>launcher_config.json</code> и укажите <code>"download_url": "https://ci.example.com/builds/1.12.2-client.zip"</code>.</li>
+          <li>Обновите поля <code>install_dir</code>, <code>launch_command</code> и <code>integrity_manifest_url</code>, чтобы они вели на новые ресурсы.</li>
+          <li>Для офлайн-тестов заполните секцию <code>dev_defaults</code> путями до локальной папки клиента и manifest.</li>
+        </ol>
+        <h3>Настройте DevMode</h3>
+        <ul>
+          <li>Запустите <code>python -m launcher</code> и в настройках пропишите пути к пиратскому клиенту, локальному manifest и новостям.</li>
+          <li>Активируйте переключатель «DevMode», чтобы лаунчер использовал локальные файлы без скачивания.</li>
+          <li>Убедитесь, что кнопки «Скачать» и «Проверить целостность» отрабатывают без ошибок: в DevMode они копируют клиента из локальной папки.</li>
+        </ul>
+        <h3>Параметры запуска</h3>
+        <div class="highlight">
+          Пример команды: <code>java -Xmx4G -Xms2G -jar clients/1.12.2-pirate/versions/1.12.2/1.12.2.jar --username %MINECRAFT_NICKNAME% --gameDir ./runtime</code>.
+          Перед стартом лаунчер автоматически подставит переменную <code>MINECRAFT_NICKNAME</code> из настроек.
+        </div>
+      </section>
+
+      <section id="server">
+        <h2><span class="badge">5</span> Серверная инфраструктура</h2>
+        <p>Чтобы пользователи получали актуальную сборку, держите серверную структуру в порядке:</p>
+        <ol>
+          <li>Создайте отдельного Linux-пользователя <code>aclbuild</code> и каталог <span class="path">/opt/ac-launcher</span>.</li>
+          <li>Настройте CI: после сборки модпака выполните <code>zip -r builds/1.12.2-client.zip clients/1.12.2-pirate</code> и опубликуйте manifest, новости, changelog.</li>
+          <li>Раздавайте файлы через HTTPS (nginx, Caddy) и включите автоиндексацию только для каталога <span class="path">/downloads/</span>.</li>
+          <li>Храните предыдущие версии в <span class="path">backups</span> и автоматизируйте очистку старых архивов cron-скриптом.</li>
+        </ol>
+      </section>
+
+      <section id="qa">
+        <h2><span class="badge">6</span> Проверки перед релизом</h2>
+        <div class="grid">
+          <article class="card">
+            <h4>Для разработчика</h4>
+            <ul>
+              <li>Manifest проходит <code>verify_integrity</code> без ошибок.</li>
+              <li>Клиент стартует из лаунчера и загружает нужный Forge (или другой загрузчик модов).</li>
+              <li>Папка <span class="path">runtime</span> очищается после выхода.</li>
+              <li>В DevMode корректно отображается локальная лента новостей.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Для сервера</h4>
+            <ul>
+              <li>Архив доступен по HTTPS и скачивается без авторизации.</li>
+              <li>Хеши ZIP и manifest совпадают с опубликованными значениями.</li>
+              <li>Настроено уведомление (Slack/Discord) о выпуске новой сборки.</li>
+              <li>Есть резервная копия предыдущей версии.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="troubleshooting">
+        <h2><span class="badge">7</span> Частые проблемы и решения</h2>
+        <ul>
+          <li><strong>Игра закрывается сразу после запуска.</strong> Проверьте наличие <code>forge-1.12.2.jar</code> в <span class="path">versions</span> и совместимость библиотек.</li>
+          <li><strong>Клиент не видит моды.</strong> Убедитесь, что моды лежат в <span class="path">clients/1.12.2-pirate/mods</span>, а не в <span class="path">runtime/mods</span>, и перечислены в manifest.</li>
+          <li><strong>DevMode не запускается.</strong> Проверьте пути и права доступа в настройках лаунчера. Создайте папку <span class="path">~/.acl_launcher</span>, если она отсутствует.</li>
+          <li><strong>Архив повреждён.</strong> Для HTTPS-раздачи настройте заголовок <code>Content-Length</code> и используйте функцию <code>download_and_extract_zip</code> для проверки распаковки.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>AllegoryCraft • Руководство подготовлено для внутреннего использования студии.</footer>
+  </body>
+</html>

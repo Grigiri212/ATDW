@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AllegoryCraft Launcher — руководство по запуску</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050b1a;
+        --bg-alt: #0f172a;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #22d3ee;
+        --card: rgba(15, 23, 42, 0.78);
+        --card-border: rgba(148, 163, 184, 0.22);
+        --pill: rgba(56, 189, 248, 0.16);
+        --code-bg: rgba(15, 23, 42, 0.9);
+        font-family: "Inter", "Manrope", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+          radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.15), transparent 60%), var(--bg);
+        color: var(--fg);
+        line-height: 1.75;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+      }
+
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(15, 23, 42, 0.55);
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .home-button::before {
+        content: "←";
+        font-size: 1rem;
+      }
+
+      .home-button:hover {
+        transform: translateX(-2px);
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(56, 189, 248, 0.16);
+      }
+
+      .doc-label {
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 auto 1.5rem;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--pill);
+        color: var(--accent);
+      }
+
+      header h1 {
+        margin: 0 auto;
+        max-width: 48rem;
+        font-size: clamp(2.3rem, 6vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        text-shadow: 0 18px 40px rgba(8, 47, 73, 0.7);
+      }
+
+      header p {
+        margin: 1.2rem auto 0;
+        max-width: 50rem;
+        color: var(--muted);
+        font-size: 1.07rem;
+      }
+
+      .meta-grid {
+        margin: clamp(2rem, 5vw, 3.2rem) auto 0;
+        max-width: 58rem;
+        display: grid;
+        gap: 1.4rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        text-align: left;
+      }
+
+      .meta-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 1.4rem 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: 0 28px 50px rgba(2, 6, 23, 0.6);
+      }
+
+      .meta-card span {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .meta-card strong {
+        font-size: 1.1rem;
+        color: var(--fg);
+      }
+
+      .meta-card p,
+      .meta-card ul {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .meta-card ul {
+        padding-left: 1rem;
+      }
+
+      main {
+        width: min(980px, 100%);
+        margin: 0 auto;
+        padding: 0 clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.8rem, 4vw, 2.6rem);
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: clamp(1.8rem, 5vw, 2.75rem);
+        box-shadow: 0 28px 55px rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(18px);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: clamp(1.7rem, 3vw, 1.9rem);
+      }
+
+      h3 {
+        margin-top: 2rem;
+        font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+        color: var(--accent);
+      }
+
+      ul,
+      ol {
+        margin: 1rem 0 1rem 1.5rem;
+        padding: 0;
+      }
+
+      li + li {
+        margin-top: 0.35rem;
+      }
+
+      code,
+      pre {
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      code {
+        background: rgba(56, 189, 248, 0.12);
+        padding: 0.15rem 0.4rem;
+        border-radius: 6px;
+        color: #bae6fd;
+      }
+
+      code.inline {
+        background: rgba(56, 189, 248, 0.18);
+        color: var(--fg);
+      }
+
+      pre {
+        background: var(--code-bg);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 18px;
+        padding: 1.1rem 1.3rem;
+        overflow-x: auto;
+      }
+
+      .tip,
+      blockquote {
+        margin: 1.6rem 0;
+        padding: 1.3rem 1.6rem;
+        border-left: 4px solid var(--accent);
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--fg);
+        border-radius: 0 20px 20px 0;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .tip strong {
+        color: var(--accent);
+      }
+
+      .tip svg {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .callout {
+        margin: 1.5rem 0 0;
+        padding: 1.2rem 1.4rem;
+        background: rgba(34, 211, 238, 0.12);
+        border-radius: 18px;
+        border: 1px solid rgba(45, 212, 191, 0.3);
+        color: var(--fg);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2.5rem 1.5rem 2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          text-align: left;
+        }
+
+        header p {
+          text-align: left;
+        }
+
+        .tip,
+        blockquote {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="top-bar">
+        <a class="home-button" href="../index.html">На главную</a>
+        <span class="doc-label">Документация AllegoryCraft</span>
+      </nav>
+      <div class="pill">Project Run Guide</div>
+      <h1>Пошаговый запуск AllegoryCraft Launcher для разработчиков, QA и релиз-менеджеров</h1>
+      <p>
+        Гайд проводит через подготовку окружения, настройку DevMode и проверку боевого контура. Следуйте шагам, чтобы быстро
+        развернуть лаунчер, не пропустить тесты и заранее отработать частые инциденты.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span>Кому пригодится</span>
+          <strong>Разработчики, QA, релиз-менеджеры</strong>
+          <p>Используйте документ при первом запуске лаунчера на новой машине или перед показом демо-сборки.</p>
+        </div>
+        <div class="meta-card">
+          <span>Что подготовить</span>
+          <ul>
+            <li>Python 3.10+ и зависимости из <code class="inline">requirements.txt</code></li>
+            <li>Рабочий <code class="inline">launcher_config.json</code> с URL и путями установки</li>
+            <li>Доступ к manifest и тестовым ресурсам (DevMode)</li>
+          </ul>
+        </div>
+        <div class="meta-card">
+          <span>Связанные материалы</span>
+          <ul>
+            <li><a href="README.html">Главное руководство лаунчера</a></li>
+            <li><a href="MANIFEST_AUTHORING_GUIDE.html">Manifest Authoring Guide</a></li>
+            <li><a href="PIRATE_CLIENT_SETUP_GUIDE.html">Pirate Client Setup</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="launch-map">
+        <h2>Карта запуска за 10 минут</h2>
+        <ol>
+          <li><strong>Соберите окружение.</strong> Подтяните зависимости, подтвердите доступ к CDN и настройте DevMode-пути.</li>
+          <li>
+            <strong>Проведите smoke-тест.</strong> Запустите интерфейс, убедитесь в корректной загрузке клиента и проверке manifest.
+          </li>
+          <li><strong>Пройдите рабочие сценарии.</strong> Отладьте обычный режим и DevMode, зафиксируйте нюансы.</li>
+          <li><strong>Подготовьте отчёт.</strong> Запишите версию лаунчера, manifest и список проблем в BUG_TRACKING_LOG.</li>
+        </ol>
+        <div class="callout">
+          Совместите гайд с <strong>Project Run Checklist</strong> команды — это сокращает время онбординга и помогает QA быстрее
+          воспроизводить баги.
+        </div>
+      </section>
+
+      <section>
+        <h2>1. Что находится в репозитории</h2>
+        <ul>
+          <li><strong>launcher/</strong> — основной код лаунчера на Python (Tkinter UI, загрузка клиента, проверка manifest).</li>
+          <li><strong>launcher_config.json</strong> — «боевые» настройки: URL клиента и manifest, пути установки, цвета интерфейса.</li>
+          <li><strong>tests/</strong> — автоматические тесты Pytest (покрывают модуль <code class="inline">integrity</code>).</li>
+          <li><strong>requirements.txt</strong> — зависимости Python (на момент подготовки — <code class="inline">requests</code>).</li>
+          <li>Домашняя папка пользователя хранит рабочие файлы лаунчера: <code class="inline">~/.acl_launcher/manifest.json</code> и <code class="inline">~/.acl_launcher/settings.json</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Подготовка окружения</h2>
+        <p>Настраивается один раз на машину:</p>
+        <ol>
+          <li>Убедитесь, что установлен Python 3.10+ (на Linux может потребоваться пакет <code class="inline">python3-tk</code>).</li>
+          <li>
+            Создайте и активируйте виртуальное окружение:
+            <pre><code>python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate</code></pre>
+          </li>
+          <li>
+            Установите зависимости:
+            <pre><code>pip install --upgrade pip
+pip install -r requirements.txt</code></pre>
+          </li>
+          <li>Проверьте, что <code class="inline">launcher_config.json</code> заполнен корректными URL и путями. При необходимости возьмите рабочую копию у тимлида.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Быстрый smoke-тест</h2>
+        <ul>
+          <li>Запустите <code class="inline">python -m launcher</code> — должна открыться основная форма лаунчера.</li>
+          <li>Если окно не появляется, убедитесь, что установлен Tkinter (<code class="inline">sudo apt install python3-tk</code> для Debian/Ubuntu).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Запуск в обычном режиме (DevMode = 0)</h2>
+        <p>Этот режим тянет данные из интернета и подходит для проверки боевой конфигурации.</p>
+        <ol>
+          <li>Убедитесь, что в <code class="inline">~/.acl_launcher/settings.json</code> поле <code class="inline">"DevMode"</code> равно <code class="inline">0</code>. Проще всего снять галочку DevMode через окно «Настройки».</li>
+          <li>Проверьте сетевое соединение — лаунчеру нужны адреса из <code class="inline">launcher_config.json</code>.</li>
+          <li>Запустите лаунчер командой <code class="inline">python -m launcher</code>.</li>
+          <li>
+            Нажмите «Скачать клиент». Приложение скачает ZIP из <code class="inline">minecraft.download_url</code> и распакует его в <code class="inline">minecraft.install_dir</code>.
+            <div class="tip">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L21 21H3L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M12 9V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M12 17H12.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <div>
+                Прогресс-бар показывает статус загрузки, а по завершении появится всплывающее уведомление «Клиент обновлен».
+              </div>
+            </div>
+          </li>
+          <li>Нажмите «Проверить целостность», чтобы сверить файлы с manifest.</li>
+          <li>
+            Введите ник и нажмите «Сохранить и играть» — ник валидируется, сохраняется и запускается JAR с аргументами из конфигурации
+            и переменной <code class="inline">MINECRAFT_NICKNAME</code>. Для повторного старта используйте кнопку «Играть».
+          </li>
+        </ol>
+        <h3>Нюансы обычного режима</h3>
+        <ul>
+          <li>Если manifest не скачивается, проверьте URL и HTTPS-сертификаты — ошибки появятся во всплывающем окне.</li>
+          <li>Лишние файлы в клиенте автоматически удаляются на основе <code class="inline">integrity_exclusions</code>.</li>
+          <li>Логов в консоли нет — все сообщения выводятся через Tkinter MessageBox.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Запуск в тестовом режиме (DevMode = 1)</h2>
+        <p>DevMode позволяет тестировать лаунчер офлайн, используя локальные ресурсы.</p>
+        <h3>Подготовьте локальные данные</h3>
+        <ol>
+          <li>Копию клиента Minecraft (папка с JAR и ресурсами).</li>
+          <li>Соответствующий <code class="inline">manifest.json</code> (возьмите у билд-инженера или сгенерируйте из CI).</li>
+          <li>JSON с новостями (поля <code class="inline">title</code>, <code class="inline">body</code>, <code class="inline">url</code>, <code class="inline">published_at</code>).</li>
+        </ol>
+        <h3>Переключение на DevMode</h3>
+        <ol>
+          <li>Запустите <code class="inline">python -m launcher</code>.</li>
+          <li>Откройте «Настройки» и поставьте галочку DevMode.</li>
+          <li>Укажите пути: «Папка с клиентом», «Файл manifest.json», «Файл с новостями (JSON)».</li>
+          <li>Сохраните изменения — файл <code class="inline">~/.acl_launcher/settings.json</code> обновится.</li>
+        </ol>
+        <h3>Работа в DevMode</h3>
+        <ol>
+          <li>«Скачать клиент» очищает папку установки, копирует локальный клиент и применяет manifest.</li>
+          <li>Если manifest не найден — появится предупреждение «Локальный manifest забыл прийти на собрание».</li>
+          <li>«Проверить целостность» читает manifest из <code class="inline">dev_manifest_path</code> и сверяет хеши.</li>
+          <li>Кнопки «Сохранить и играть» и «Играть» используют локальный manifest и работают из скопированной папки.</li>
+        </ol>
+        <h3>Нюансы DevMode</h3>
+        <ul>
+          <li>Пути можно указывать с пробелами и тильдой (<code class="inline">~</code>) — лаунчер их корректно расширяет.</li>
+          <li>Если заполнены не все пути, лаунчер предупредит и не выполнит действие.</li>
+          <li>Manifest можно указать на файл напрямую или на папку, где лежит <code class="inline">manifest.json</code>.</li>
+          <li>После смены режимов перезапустите лаунчер, чтобы интерфейс подхватил новые настройки.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Полезные папки и файлы</h2>
+        <ul>
+          <li>Рабочая директория клиента: путь из <code class="inline">minecraft.install_dir</code> (по умолчанию <code class="inline">~/Games/AllegoryCraft</code>).</li>
+          <li>Кеш manifest и настроек: <code class="inline">~/.acl_launcher/manifest.json</code>, <code class="inline">~/.acl_launcher/settings.json</code>.</li>
+          <li>Код DevMode-настроек: <code class="inline">launcher/settings.py</code>, окно настроек — <code class="inline">launcher/app.py</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Тесты и статические проверки</h2>
+        <p>Проверяйте целостность кода перед коммитами:</p>
+        <h3>Юнит-тесты</h3>
+        <pre><code>pytest</code></pre>
+        <p>Сейчас покрывается проверка целостности (<code class="inline">launcher/integrity.py</code>).</p>
+        <p>Линтеры и mypy не настроены, но при желании запускайте <code class="inline">ruff</code> или <code class="inline">flake8</code>.</p>
+      </section>
+
+      <section>
+        <h2>8. Частые проблемы и решения</h2>
+        <ul>
+          <li><strong>Tkinter отсутствует.</strong> Установите системный пакет (<code class="inline">python3-tk</code> на Debian/Ubuntu, <code class="inline">brew install python-tk</code> на macOS).</li>
+          <li><strong>Нет прав на установку клиента.</strong> Убедитесь, что у вас есть доступ на запись в <code class="inline">minecraft.install_dir</code>.</li>
+          <li><strong>Файрволл или прокси.</strong> Для обычного режима запросы идут через <code class="inline">requests</code>. При проблемах укажите <code class="inline">HTTP_PROXY</code>/<code class="inline">HTTPS_PROXY</code>.</li>
+          <li><strong>Старый manifest.</strong> Если проверки падают, удалите <code class="inline">~/.acl_launcher/manifest.json</code> — при следующем запуске файл скачается заново.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Что делать дальше</h2>
+        <ul>
+          <li>После успешного запуска создайте локальную ветку для задач.</li>
+          <li>Обрабатывайте DevMode и обычный режим одинаково при работе с UI.</li>
+          <li>Новые баги записывайте в <strong>BUG_TRACKING_LOG.txt</strong> в корне репозитория.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>Удачи и welcome в Allegory Team!</footer>
+  </body>
+</html>

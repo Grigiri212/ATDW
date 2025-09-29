@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AllegoryCraft Launcher — дорожная карта возможностей</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050b1a;
+        --bg-alt: #0f172a;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #22d3ee;
+        --card: rgba(15, 23, 42, 0.78);
+        --card-border: rgba(148, 163, 184, 0.22);
+        --pill: rgba(56, 189, 248, 0.16);
+        font-family: "Inter", "Manrope", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+          radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.15), transparent 60%), var(--bg);
+        color: var(--fg);
+        line-height: 1.75;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+      }
+
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(15, 23, 42, 0.55);
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .home-button::before {
+        content: "←";
+        font-size: 1rem;
+      }
+
+      .home-button:hover {
+        transform: translateX(-2px);
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(56, 189, 248, 0.16);
+      }
+
+      .doc-label {
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 auto 1.5rem;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--pill);
+        color: var(--accent);
+      }
+
+      header h1 {
+        margin: 0 auto;
+        max-width: 50rem;
+        font-size: clamp(2.3rem, 6vw, 3.5rem);
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        text-shadow: 0 18px 40px rgba(8, 47, 73, 0.7);
+      }
+
+      header p {
+        margin: 1.2rem auto 0;
+        max-width: 54rem;
+        color: var(--muted);
+        font-size: 1.07rem;
+      }
+
+      .meta-grid {
+        margin: clamp(2rem, 5vw, 3.2rem) auto 0;
+        max-width: 60rem;
+        display: grid;
+        gap: 1.4rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        text-align: left;
+      }
+
+      .meta-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 1.4rem 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: 0 28px 50px rgba(2, 6, 23, 0.6);
+      }
+
+      .meta-card span {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .meta-card strong {
+        font-size: 1.1rem;
+        color: var(--fg);
+      }
+
+      .meta-card p,
+      .meta-card ul {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .meta-card ul {
+        padding-left: 1rem;
+      }
+
+      main {
+        width: min(1040px, 100%);
+        margin: 0 auto;
+        padding: 0 clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.8rem, 4vw, 2.6rem);
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: clamp(1.8rem, 5vw, 2.75rem);
+        box-shadow: 0 28px 55px rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(18px);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: clamp(1.7rem, 3vw, 1.95rem);
+      }
+
+      h3 {
+        margin-top: 2rem;
+        font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+        color: var(--accent);
+      }
+
+      ul,
+      ol {
+        margin: 1rem 0 1rem 1.5rem;
+        padding: 0;
+      }
+
+      li + li {
+        margin-top: 0.35rem;
+      }
+
+      .callout {
+        margin: 1.5rem 0 0;
+        padding: 1.2rem 1.4rem;
+        background: rgba(34, 211, 238, 0.12);
+        border-radius: 18px;
+        border: 1px solid rgba(45, 212, 191, 0.3);
+        color: var(--fg);
+      }
+
+      .modules {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .module {
+        background: rgba(8, 12, 28, 0.6);
+        border-radius: 20px;
+        border: 1px solid var(--card-border);
+        padding: 1.3rem 1.4rem;
+        box-shadow: 0 18px 40px rgba(2, 6, 23, 0.5);
+      }
+
+      .module h4 {
+        margin: 0 0 0.75rem;
+        font-size: 1.05rem;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .path {
+        display: inline-block;
+        background: rgba(56, 189, 248, 0.14);
+        border-radius: 8px;
+        padding: 0.1rem 0.45rem;
+        color: var(--fg);
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      .checklist {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .checklist article {
+        background: rgba(56, 189, 248, 0.12);
+        border-radius: 18px;
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        padding: 1.3rem 1.4rem;
+      }
+
+      .checklist h4 {
+        margin: 0 0 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+      }
+
+      .timeline {
+        position: relative;
+        margin-top: 1.6rem;
+        padding-left: 2.2rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0.6rem;
+        width: 4px;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(56, 189, 248, 0.85), rgba(14, 165, 233, 0.35));
+      }
+
+      .timeline-item {
+        position: relative;
+        padding: 1.1rem 1.2rem 1.1rem 1.5rem;
+        margin-bottom: 1.1rem;
+        background: rgba(15, 23, 42, 0.82);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        box-shadow: 0 20px 38px rgba(2, 6, 23, 0.45);
+      }
+
+      .timeline-item::before {
+        content: attr(data-phase);
+        position: absolute;
+        left: -1.9rem;
+        top: 1rem;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #0f172a;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 12px 24px rgba(2, 6, 23, 0.45);
+      }
+
+      .roadmap-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .roadmap-card {
+        background: rgba(8, 12, 28, 0.62);
+        border-radius: 22px;
+        border: 1px solid var(--card-border);
+        padding: 1.6rem 1.6rem 1.4rem;
+        box-shadow: 0 24px 48px rgba(2, 6, 23, 0.5);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+      }
+
+      .roadmap-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 36px 60px rgba(2, 6, 23, 0.6);
+      }
+
+      .roadmap-card h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .progress-track {
+        position: relative;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.25);
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.9), rgba(14, 165, 233, 0.6));
+      }
+
+      .filters {
+        display: inline-flex;
+        gap: 0.75rem;
+        background: rgba(8, 12, 28, 0.6);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        margin-top: 1.2rem;
+      }
+
+      .filters button {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .filters button.is-active {
+        background: rgba(56, 189, 248, 0.2);
+        color: var(--fg);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2.5rem 1.5rem 2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          text-align: left;
+        }
+
+        header p {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="top-bar">
+        <a class="home-button" href="../index.html">На главную</a>
+        <span class="doc-label">Документация AllegoryCraft</span>
+      </nav>
+      <div class="pill">Implemented Features Roadmap</div>
+      <h1>Дорожная карта AllegoryCraft Launcher — текущее состояние и следующие шаги</h1>
+      <p>
+        Карта поможет быстро понять, какие подсистемы уже работают в лаунчере, что покрыто тестами и какие крупные улучшения запланированы. Используйте её на
+        планировании и ревью спринтов.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span>Обновлено</span>
+          <strong>Спринт Q2 · неделя 6</strong>
+          <p>Данные синхронизированы с BUG_TRACKING_LOG и документацией QA.</p>
+        </div>
+        <div class="meta-card">
+          <span>Для кого</span>
+          <ul>
+            <li>Продюсеры и лиды — для планирования релизов</li>
+            <li>Разработчики — чтобы видеть статус подсистем</li>
+            <li>QA — для сверки сценариев тестирования</li>
+          </ul>
+        </div>
+        <div class="meta-card">
+          <span>Быстрые ссылки</span>
+          <ul>
+            <li><a href="README.html">Общее руководство лаунчера</a></li>
+            <li><a href="MANIFEST_AUTHORING_GUIDE.html">Manifest Authoring Guide</a></li>
+            <li><a href="PROJECT_RUN_GUIDE.html">Project Run Guide</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="overview">
+        <h2>Структура дорожной карты</h2>
+        <ol>
+          <li><strong>Каркас приложения.</strong> Tkinter-интерфейс, модули новостей и настройки DevMode.</li>
+          <li><strong>Управление контентом.</strong> Скачивание клиента, проверка manifest, безопасность.</li>
+          <li><strong>Конфигурация.</strong> Работа с <code>launcher_config.json</code> и пользовательскими настройками.</li>
+          <li><strong>Тестирование.</strong> Юнит-тесты, пайплайн и контрольные точки перед релизом.</li>
+        </ol>
+        <div class="callout">
+          Сопоставляйте разделы с текущими задачами в баг-трекере: если карточка не закрыта, создайте ссылку из этого документа и обновите статус на стендапе.
+        </div>
+      </section>
+
+      <section id="framework">
+        <h2>1. Каркас приложения</h2>
+        <p>
+          Tkinter-приложение <strong>LauncherApp</strong> обеспечивает тёмный UI, загрузку новостей и управление игровыми файлами. Асинхронные операции выполняются
+          через <code>_run_async</code> и <code>_execute_with_feedback</code>, что позволяет не блокировать интерфейс.
+        </p>
+        <div class="modules">
+          <article class="module">
+            <h4>Главное окно</h4>
+            <p>Кнопки «Скачать клиент», «Проверить целостность», «Играть», быстрые ссылки и прогресс-бар загрузки.</p>
+          </article>
+          <article class="module">
+            <h4>Настройки</h4>
+            <p>Сохранение никнейма, переключатель DevMode, указание путей к локальным ресурсам и новостям.</p>
+          </article>
+          <article class="module">
+            <h4>Новости</h4>
+            <p>Загрузка RSS/JSON-ленты, fallback на локальные данные, сортировка по дате публикации.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="content">
+        <h2>2. Управление контентом</h2>
+        <h3>Загрузка и распаковка</h3>
+        <ul>
+          <li><code>download_file</code> — скачивание любого файла с прогрессом.</li>
+          <li><code>download_and_extract_zip</code> — загрузка ZIP и распаковка клиента.</li>
+          <li><code>cleanup_files</code> — удаление лишних файлов (используется в DevMode и проверке целостности).</li>
+        </ul>
+        <h3>Проверка целостности</h3>
+        <ul>
+          <li><code>load_manifest</code> и <code>compute_sha256</code> из <code>launcher/integrity.py</code>.</li>
+          <li><code>verify_integrity</code> сравнивает текущие файлы с manifest с учётом исключений.</li>
+        </ul>
+        <h3>Безопасность</h3>
+        <ul>
+          <li><strong>SecurityManager</strong> валидирует manifest и очищает каталоги перед запуском.</li>
+          <li>При расхождениях выбрасывается <code>PermissionError</code>, что блокирует запуск клиента.</li>
+        </ul>
+      </section>
+
+      <section id="config">
+        <h2>3. Конфигурация и настройки</h2>
+        <p>
+          Конфигурация приложения хранится в <code>launcher_config.json</code> и описывается структурами <strong>LauncherConfig</strong>, <strong>MinecraftConfig</strong>,
+          <strong>NewsConfig</strong>, <strong>LinkConfig</strong>, <strong>UIConfig</strong>. Пользовательские настройки сохраняются через <code>UserSettings</code> в
+          <span class="path">~/.acl_launcher/settings.json</span>.
+        </p>
+        <div class="checklist">
+          <article>
+            <h4>Что работает сейчас</h4>
+            <ul>
+              <li>Поддержка DevMode и боевого режима.</li>
+              <li>Сохранение никнейма и путей к данным.</li>
+              <li>Приведение путей к объектам <code>Path</code>.</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Планы на улучшение</h4>
+            <ul>
+              <li>Автообновление конфигурации из внешнего источника.</li>
+              <li>Расширение тестов на модули загрузки и DevMode.</li>
+              <li>Добавление файлового логирования.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="testing">
+        <h2>4. Тестирование и точки входа</h2>
+        <ul>
+          <li>Pytest-сценарии для <code>verify_integrity</code> (наличие файла, отсутствие, расхождение хеша).</li>
+          <li>Запуск пакета через <code>python -m launcher</code> или импорт <code>LauncherApp</code>/<code>run</code>.</li>
+        </ul>
+        <div class="timeline">
+          <div class="timeline-item" data-phase="A">
+            <strong>Сборка</strong> — подготовка клиента, manifest и конфигурации.
+          </div>
+          <div class="timeline-item" data-phase="B">
+            <strong>Интеграция</strong> — проверка DevMode, автоматизированные тесты.
+          </div>
+          <div class="timeline-item" data-phase="C">
+            <strong>Релиз</strong> — публикация артефактов, проверка целостности и запуск.
+          </div>
+        </div>
+      </section>
+
+      <section id="next-steps">
+        <h2>5. Следующие шаги команды</h2>
+        <p>Команда уже сформировала приоритеты на ближайшие спринты. Основные направления:</p>
+        <div class="roadmap-grid" data-phase="foundation">
+          <article class="roadmap-card" data-tags="qa">
+            <h3>Глубокое тестирование</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 45%"></div></div>
+            <ul>
+              <li>Покрыть unit-тестами загрузчик, DevMode и модуль новостей.</li>
+              <li>Добавить smoke-сценарии запуска клиента в CI.</li>
+              <li>Внедрить отчёты о покрытии и интегрировать в pull request.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-tags="observability">
+            <h3>Диагностика и логирование</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 30%"></div></div>
+            <ul>
+              <li>Записать действия пользователя и сетевые ошибки в ротационный лог.</li>
+              <li>Добавить кнопку «Показать журнал» для службы поддержки.</li>
+              <li>Подготовить экспорт логов в облако при крашах.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-tags="automation">
+            <h3>Конфигурация и обновления</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 55%"></div></div>
+            <ul>
+              <li>Автообновление <code>launcher_config.json</code> и manifest через подписанные релизы.</li>
+              <li>Валидация сигнатуры конфигурации перед применением.</li>
+              <li>Система уведомлений об устаревшей версии клиента.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="release">
+        <h2>6. Путь к релизу</h2>
+        <p>Чтобы довести лаунчер до продакшена, команда выделила четыре кластера. Используйте фильтр, чтобы увидеть приоритеты конкретной дисциплины.</p>
+        <div class="filters">
+          <button type="button" class="is-active" data-filter="all">Все задачи</button>
+          <button type="button" data-filter="ui">UI/UX</button>
+          <button type="button" data-filter="security">Безопасность</button>
+          <button type="button" data-filter="ops">Инфраструктура</button>
+        </div>
+        <div class="roadmap-grid" id="release-grid">
+          <article class="roadmap-card" data-category="ui">
+            <h3>Финальный UI</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 65%"></div></div>
+            <ul>
+              <li>Редизайн главного окна с поддержкой светлой темы и адаптива.</li>
+              <li>Анимации и состояния загрузки для кнопок.</li>
+              <li>Экран onboarding с подсказками для новых игроков.</li>
+              <li>Макеты DevMode и античит-предупреждений.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-category="security">
+            <h3>Интеграция защиты от читов</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 25%"></div></div>
+            <ul>
+              <li>Проверка запрещённых модов перед запуском.</li>
+              <li>Блокировка клиента при обнаружении сторонних инжекторов.</li>
+              <li>Система белых списков для одобренных мод-паков.</li>
+              <li>Отчёт разработчикам с логом подозрительных файлов.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-category="ops">
+            <h3>Автообновление и доставка</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 40%"></div></div>
+            <ul>
+              <li>Инкрементальные обновления клиента с дифф-патчами.</li>
+              <li>Подписывание архивов и manifest корпоративным сертификатом.</li>
+              <li>Автоматический откат при неудачном обновлении.</li>
+              <li>Метрики скачивания и скорости доставки через CDN.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-category="security">
+            <h3>Целостность и аудит</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 55%"></div></div>
+            <ul>
+              <li>Проверка manifest перед каждым запуском (в том числе офлайн).</li>
+              <li>Сбор отчётов о несоответствиях с загрузкой в баг-трекер.</li>
+              <li>Проверка цифровой подписи модулей лаунчера.</li>
+              <li>Автоматическое восстановление повреждённых файлов.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-category="ui">
+            <h3>Комьюнити-функции</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 15%"></div></div>
+            <ul>
+              <li>Социальный хаб с новостями, событиями и баннерами.</li>
+              <li>Интеграция с Discord Rich Presence и VK Mini Apps.</li>
+              <li>Карточки серверов с модифицируемыми статусами.</li>
+              <li>Система «миссий» для вовлечения игроков в тестирование.</li>
+            </ul>
+          </article>
+          <article class="roadmap-card" data-category="ops">
+            <h3>Операционные процессы</h3>
+            <div class="progress-track"><div class="progress-bar" style="width: 50%"></div></div>
+            <ul>
+              <li>CI/CD пайплайн, собирающий лаунчер под Windows, Linux и macOS.</li>
+              <li>Мониторинг доступности API новостей и CDN.</li>
+              <li>Регулярные стресс-тесты инфраструктуры скачивания.</li>
+              <li>План восстановления и регламент инцидентов.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>Обновлено для команды AllegoryCraft • Используйте карту при планировании спринтов и релизов.</footer>
+    <script>
+      const filters = document.querySelectorAll('.filters button');
+      const cards = document.querySelectorAll('#release-grid .roadmap-card');
+
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          filters.forEach((btn) => btn.classList.remove('is-active'));
+          button.classList.add('is-active');
+          const category = button.dataset.filter;
+          cards.forEach((card) => {
+            const isVisible = category === 'all' || card.dataset.category === category;
+            card.style.display = isVisible ? 'flex' : 'none';
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

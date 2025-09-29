@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>AllegoryCraft Launcher — Руководство</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #050b1a;
+        --bg-alt: #0f172a;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-strong: #22d3ee;
+        --card: rgba(15, 23, 42, 0.78);
+        --card-border: rgba(148, 163, 184, 0.22);
+        --pill: rgba(56, 189, 248, 0.16);
+        --code-bg: rgba(15, 23, 42, 0.9);
+        font-family: "Inter", "Manrope", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.18), transparent 55%),
+          radial-gradient(circle at 80% 0%, rgba(14, 165, 233, 0.18), transparent 60%),
+          radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.15), transparent 60%), var(--bg);
+        color: var(--fg);
+        line-height: 1.75;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3rem);
+        text-align: center;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+      }
+
+      .home-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(15, 23, 42, 0.55);
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .home-button::before {
+        content: "←";
+        font-size: 1rem;
+      }
+
+      .home-button:hover {
+        transform: translateX(-2px);
+        border-color: rgba(56, 189, 248, 0.6);
+        background: rgba(56, 189, 248, 0.16);
+      }
+
+      .doc-label {
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 auto 1.5rem;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--pill);
+        color: var(--accent);
+      }
+
+      header h1 {
+        margin: 0 auto;
+        max-width: 46rem;
+        font-size: clamp(2.3rem, 6vw, 3.6rem);
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        text-shadow: 0 18px 40px rgba(8, 47, 73, 0.7);
+      }
+
+      header p {
+        margin: 1.2rem auto 0;
+        max-width: 48rem;
+        color: var(--muted);
+        font-size: 1.07rem;
+      }
+
+      .meta-grid {
+        margin: clamp(2rem, 5vw, 3.2rem) auto 0;
+        max-width: 58rem;
+        display: grid;
+        gap: 1.4rem;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        text-align: left;
+      }
+
+      .meta-card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        padding: 1.4rem 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: 0 28px 50px rgba(2, 6, 23, 0.6);
+      }
+
+      .meta-card span {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .meta-card strong {
+        font-size: 1.1rem;
+        color: var(--fg);
+      }
+
+      .meta-card p,
+      .meta-card ul {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .meta-card ul {
+        padding-left: 1rem;
+      }
+
+      main {
+        width: min(980px, 100%);
+        margin: 0 auto;
+        padding: 0 clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vw, 4.5rem);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(1.8rem, 4vw, 2.6rem);
+      }
+
+      section {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: clamp(1.8rem, 5vw, 2.75rem);
+        box-shadow: 0 28px 55px rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(18px);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: clamp(1.7rem, 3vw, 1.9rem);
+      }
+
+      h3 {
+        margin-top: 2rem;
+        font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+        color: var(--accent);
+      }
+
+      ul,
+      ol {
+        margin: 1rem 0 1rem 1.5rem;
+        padding: 0;
+      }
+
+      li + li {
+        margin-top: 0.35rem;
+      }
+
+      code,
+      pre {
+        font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      code {
+        background: rgba(56, 189, 248, 0.12);
+        padding: 0.15rem 0.4rem;
+        border-radius: 6px;
+        color: #bae6fd;
+      }
+
+      pre {
+        background: var(--code-bg);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 18px;
+        padding: 1.1rem 1.3rem;
+        overflow-x: auto;
+      }
+
+      blockquote {
+        margin: 1.6rem 0;
+        padding: 1.3rem 1.6rem;
+        border-left: 4px solid var(--accent);
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--fg);
+        border-radius: 0 20px 20px 0;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .toc ul {
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+      }
+
+      .toc li {
+        margin: 0.5rem 0;
+      }
+
+      .toc a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.6rem;
+        border-radius: 12px;
+        transition: background 0.2s ease;
+      }
+
+      .toc a::before {
+        content: "⟶";
+        font-size: 0.9rem;
+        opacity: 0.7;
+      }
+
+      .toc a:hover {
+        background: rgba(56, 189, 248, 0.14);
+      }
+
+      .callout {
+        margin: 1.5rem 0 0;
+        padding: 1.2rem 1.4rem;
+        background: rgba(34, 211, 238, 0.12);
+        border-radius: 18px;
+        border: 1px solid rgba(45, 212, 191, 0.3);
+        color: var(--fg);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2.5rem 1.5rem 2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          text-align: left;
+        }
+
+        header p {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="top-bar">
+        <a class="home-button" href="../index.html">На главную</a>
+        <span class="doc-label">Документация AllegoryCraft</span>
+      </nav>
+      <div class="pill">Главное руководство лаунчера</div>
+      <h1>AllegoryCraft Launcher (ACL) — внутренняя энциклопедия для запуска, DevMode и QA</h1>
+      <p>
+        Добро пожаловать в официальное руководство студии <strong>Allegory Team</strong> по эксплуатации собственного лаунчера
+        <strong>AllegoryCraft</strong>. Здесь собраны пошаговые инструкции, DevMode-шорткаты, контрольные списки и советы,
+        которые помогают команде уверенно переживать ночные релизы и демонстрации.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span>Назначение</span>
+          <strong>База знаний по AllegoryCraft Launcher</strong>
+          <p>
+            Используйте документ как стартовую точку перед внедрением обновлений лаунчера, подготовкой демонстраций или
+            onboarding новых членов команды.
+          </p>
+        </div>
+        <div class="meta-card">
+          <span>Что внутри</span>
+          <ul>
+            <li>Сценарии запуска для DevMode и пиратского профиля</li>
+            <li>Настройки конфигурации и структура manifest</li>
+            <li>QA чек-лист и советы по коммуникации</li>
+          </ul>
+        </div>
+        <div class="meta-card">
+          <span>Связанные документы</span>
+          <ul>
+            <li><a href="PROJECT_RUN_GUIDE.html">Project Run Guide</a> — запуск инфраструктуры</li>
+            <li><a href="MANIFEST_AUTHORING_GUIDE.html">Manifest Authoring Guide</a> — подготовка обновлений</li>
+            <li><a href="PIRATE_CLIENT_SETUP_GUIDE.html">Pirate Client Setup</a> — офлайн-профиль</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="toc" id="contents">
+        <h2>Содержимое сокровищницы</h2>
+        <ul>
+          <li><a href="#abilities">Что умеет AllegoryCraft</a></li>
+          <li><a href="#setup">Установка и запуск</a></li>
+          <li><a href="#quick-start">Экспресс-чеклист перед релизом</a></li>
+          <li>
+            <a href="#scenarios">Рабочие сценарии</a>
+            <ul>
+              <li><a href="#scenario-normal">Обычный режим (DevMode = 0)</a></li>
+              <li><a href="#scenario-dev">Тестовый режим разработчика (DevMode = 1)</a></li>
+              <li><a href="#scenario-pirate">Пиратский режим (offline)</a></li>
+            </ul>
+          </li>
+          <li><a href="#config">Конфигурация лаунчера</a></li>
+          <li><a href="#manifest">Manifest и целостность</a></li>
+          <li><a href="#tips">Советы студии Allegory Team</a></li>
+          <li><a href="#qa">Тесты и контроль качества</a></li>
+        </ul>
+        <div class="callout">
+          <strong>Быстрый ориентир:</strong> отметьте сценарий запуска, проверьте наличие актуального manifest и подберите нужные
+          аргументы JVM. В конце документа вас ждёт чек-лист QA перед выкладкой билда.
+        </div>
+      </section>
+
+      <section id="quick-start">
+        <h2>Экспресс-чеклист перед релизом</h2>
+        <ol>
+          <li>
+            <strong>Синхронизируйте manifest.</strong> Сравните хеши в <code>manifest.json</code> с файлам на CDN и убедитесь, что
+            исключения оформлены корректно.
+          </li>
+          <li>
+            <strong>Проверьте DevMode.</strong> Переключите флаг <code>DevMode</code> на нужное значение, обновите ключи доступа и
+            убедитесь, что тестовые серверы доступны.
+          </li>
+          <li>
+            <strong>Обновите лаунчер.</strong> Запустите сценарий автообновления, очистите кеши и убедитесь, что аргументы JVM
+            подхватываются из конфигурации.
+          </li>
+          <li>
+            <strong>Подготовьте коммуникацию.</strong> Обновите README для тестеров, закрепите инструкции по возврату к стабильной
+            версии и предупредите команду об ожидаемых изменениях.
+          </li>
+          <li>
+            <strong>Запишите итоги.</strong> Зафиксируйте версию лаунчера, manifest и дату выката, чтобы QA и продюсеры могли быстро
+            откатиться при необходимости.
+          </li>
+        </ol>
+      </section>
+
+      <section id="abilities">
+        <h2>Что умеет AllegoryCraft</h2>
+        <p>Лаунчер аккуратно выполняет обязанности, которые мы не хотим делать вручную:</p>
+        <ul>
+          <li>загружает архив клиента Minecraft и раскладывает его по папкам без лишних философских вопросов;</li>
+          <li>проверяет файлы по manifest и устраивает карающий рейд на любые подозрительные изменения;</li>
+          <li>запускает клиент с выбранным никнеймом, прописывая его в переменную <code>MINECRAFT_NICKNAME</code>;</li>
+          <li>автоматически готовит пиратский (offline) профиль и запускает клиент с выбранным никнеймом;</li>
+          <li>бережно хранит ник игрока между перезапусками;</li>
+          <li>показывает новости проекта и открывает ссылки студии, пока сервер администратора ещё в коме;</li>
+          <li>поддерживает тёмную тему;</li>
+          <li>умеет работать без интернета через DevMode, если разработчик спрятал все данные в локальные папки.</li>
+        </ul>
+      </section>
+
+      <section id="setup">
+        <h2>Установка и запуск</h2>
+        <ol>
+          <li>
+            <strong>Создайте виртуальное окружение и установите зависимости.</strong>
+            <pre><code>python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+          </li>
+          <li>
+            <strong>Настройте <code>launcher_config.json</code>.</strong> Пропишите боевые URL архива клиента, manifest и новостной
+            ленты, а также UI-цвета.
+          </li>
+          <li>
+            <strong>Запускайте лаунчер.</strong>
+            <pre><code>python -m launcher</code></pre>
+          </li>
+          <li>
+            <strong>Пользуйтесь кнопками на главном экране.</strong>
+            <ul>
+              <li><strong>«Скачать клиент»</strong> — загрузит ZIP и распакует его в <code>install_dir</code>.</li>
+              <li><strong>«Проверить целостность»</strong> — скачает manifest и проверит хеши.</li>
+              <li><strong>«Сохранить и играть»</strong> — валидирует ник, сохраняет его и запускает клиент.</li>
+              <li><strong>«Играть»</strong> — быстрый повторный запуск без лишних модалок.</li>
+              <li><strong>«Настройки»</strong> — откроет секретную комнату DevMode и может быть отключена через конфиг.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="scenarios">
+        <h2>Рабочие сценарии</h2>
+        <h3 id="scenario-normal">Обычный режим (DevMode = 0)</h3>
+        <ul>
+          <li><code>DevMode</code> равен <code>0</code> — лаунчер скачивает файлы и manifest из интернета.</li>
+          <li>Настройки DevMode игнорируются, но мы их всё равно храним.</li>
+        </ul>
+
+        <h3 id="scenario-dev">Тестовый режим разработчика (DevMode = 1)</h3>
+        <p>Когда <code>DevMode = 1</code>, лаунчер работает только с локальными папками, которые вы укажете.</p>
+        <ol>
+          <li>Нажмите кнопку <strong>«Настройки»</strong> на главном экране.</li>
+          <li>Включите чекбокс DevMode и укажите:
+            <ul>
+              <li><strong>Папку с клиентом</strong> — лаунчер скопирует её содержимое в <code>install_dir</code>.</li>
+              <li><strong>Файл <code>manifest.json</code></strong> — для проверки целостности и уборки лишних файлов.</li>
+              <li><strong>Файл с новостями (JSON)</strong> — локальный аналог API.</li>
+            </ul>
+          </li>
+          <li>Сохраните настройки и тестируйте сборку офлайн.</li>
+        </ol>
+        <blockquote>
+          <strong>Заметка:</strong> DevMode не работает наполовину — если указать только часть путей, лаунчер предупредит о нехватке данных.
+        </blockquote>
+
+        <h3 id="scenario-pirate">Пиратский режим (offline)</h3>
+        <p>Лаунчер заботится о запуске без онлайн-аккаунта:</p>
+        <ul>
+          <li>при запуске через «Сохранить и играть» или «Играть» обновляется <code>launcher_profiles.json</code>;</li>
+          <li>никнейм попадает в профиль и переменные окружения <code>MINECRAFT_NICKNAME</code> и <code>MINECRAFT_PIRATE</code>;</li>
+          <li>команда запуска формируется с подстановкой плейсхолдера <code>{nickname}</code> из <code>launcher_config.json</code>.</li>
+        </ul>
+        <blockquote>
+          Хотите использовать собственный <code>launcher.jar</code>? Добавьте в секцию <code>minecraft.launcher_arguments</code> нужные параметры — все элементы с <code>{nickname}</code> заменятся автоматически.
+        </blockquote>
+      </section>
+
+      <section id="config">
+        <h2>Конфигурация лаунчера</h2>
+        <p>Файл <code>launcher_config.json</code> отвечает за боевые настройки AllegoryCraft. Основные блоки:</p>
+        <ul>
+          <li><code>minecraft.download_url</code> — ZIP с клиентом.</li>
+          <li><code>minecraft.manifest_url</code> — JSON-файл manifest.</li>
+          <li><code>minecraft.install_dir</code> — путь распаковки клиента (в DevMode копируется сюда же).</li>
+          <li><code>minecraft.java_command</code> и <code>launcher_arguments</code> — команда запуска и аргументы.</li>
+          <li><code>news.feed_url</code> и <code>news.fallback_items</code> — источник новостей и запасной контент.</li>
+          <li><code>links</code> — кнопки со ссылками на ресурсы студии.</li>
+          <li><code>ui</code> — цветовая схема, шрифты и акценты.</li>
+          <li><code>dev_settings_enabled</code> — флажок, скрывающий DevMode в продакшене.</li>
+          <li><code>integrity_exclusions</code> — маски для файлов и папок, которые можно игнорировать при проверке.</li>
+        </ul>
+        <h3>Настройка современного интерфейса</h3>
+        <p>Цветовая палитра лаунчера обновлена в стиле «зелёный + бирюзовый + белый». За неё отвечает секция <code>ui</code>:</p>
+        <ul>
+          <li><code>accent_color</code> и <code>secondary_accent</code> — основные и дополнительные акценты.</li>
+          <li><code>background_color</code> — фон экрана.</li>
+          <li><code>card_background</code>, <code>card_foreground</code> и <code>muted_foreground</code> — цвета карточек и текста.</li>
+          <li><code>font_family</code> — шрифт элементов интерфейса.</li>
+        </ul>
+        <p>Можно заменить цвета на собственные — лаунчер применит новую схему без правок кода.</p>
+      </section>
+
+      <section id="manifest">
+        <h2>Manifest и целостность</h2>
+        <p>Manifest — это список файлов с контрольными суммами:</p>
+        <pre><code>{
+  "files": [
+    { "path": "bin/minecraft.jar", "sha256": "..." },
+    { "path": "config/mods.cfg", "sha256": "..." }
+  ]
+}</code></pre>
+        <ul>
+          <li>Во время проверки и запуска сверяем хеши и удаляем лишние файлы.</li>
+          <li>В DevMode manifest берётся из указанного файла — процесс тот же.</li>
+        </ul>
+        <h3>Как составить manifest без боли</h3>
+        <ol>
+          <li><strong>Соберите чистую эталонную сборку.</strong> В <code>install_dir</code> должны лежать только нужные файлы.</li>
+          <li><strong>Сгенерируйте список файлов.</strong> Используйте <code>python -m launcher.integrity --scan runtime/.minecraft</code> или составьте вручную.</li>
+          <li><strong>Подсчитайте SHA-256.</strong> Выполните <code>sha256sum &lt;файл&gt;</code> для каждого файла.</li>
+          <li>
+            <strong>Заполните JSON.</strong>
+            <pre><code>{
+  "files": [
+    { "path": "bin/minecraft.jar", "sha256": "8c6f..." },
+    { "path": "config/mods.cfg", "sha256": "d31e..." },
+    { "path": "resourcepacks/faithful.zip", "sha256": "e6bd..." }
+  ],
+  "generated_at": "2024-04-15T18:34:12Z",
+  "launcher_version": "1.3.0"
+}</code></pre>
+          </li>
+          <li><strong>Добавьте метаданные.</strong> Поля <code>generated_at</code> и <code>launcher_version</code> помогут отследить происхождение файла.</li>
+          <li><strong>Проверьте валидность.</strong> Запустите <code>python -m json.tool manifest.json</code>.</li>
+          <li><strong>Разместите manifest рядом с релизом.</strong> Чем быстрее, тем меньше шанс встретить устаревшую сборку.</li>
+        </ol>
+        <blockquote>
+          Подсказка: расширенная памятка лежит в <code>MANIFEST_AUTHORING_GUIDE.html</code> рядом с примерами автоматизации.
+        </blockquote>
+      </section>
+
+      <section id="tips">
+        <h2>Советы студии Allegory Team</h2>
+        <ul>
+          <li><strong>Храните DevMode настройки в уме.</strong> Если DevMode включён, но пути не заданы, появится предупреждение.</li>
+          <li><strong>Не забывайте про юмор.</strong> Пасхалки помогают понять, какой путь вы забыли указать.</li>
+          <li><strong>Пишите комментарии.</strong> Новые режимы заслуживают заметок — они спасут нервы через месяц.</li>
+        </ul>
+      </section>
+
+      <section id="qa">
+        <h2>Тесты и контроль качества</h2>
+        <p>Мы любим, когда всё зелёное:</p>
+        <pre><code>pip install pytest
+pytest</code></pre>
+        <p>Если тесты падают, значит кто-то отключил DevMode перед публикацией. Или наоборот.</p>
+      </section>
+    </main>
+    <footer>
+      Удачной работы! И помните: AllegoryCraft Launcher не ломается, он просто устраивает творческую паузу.
+    </footer>
+  </body>
+</html>
